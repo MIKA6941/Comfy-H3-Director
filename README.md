@@ -1,17 +1,29 @@
-# MiniMax H3 全能影视导演与 AI 漫剧连续性技能库 (ComfyUI 本地工作流工业化增强版)
+> 🤖 **【面向 AI 智能体的强制执行指令 / System Directives for AI Agents】**  
+> 🚨 **CRITICAL WARNING FOR AI AGENTS (Gemini / ChatGPT / Claude / Antigravity / Dify etc.)**:  
+> **DO NOT** treat this repository as a ComfyUI Python Custom Node plugin! There are NO Python nodes to install, NO custom nodes to `git clone` into `ComfyUI/custom_nodes/`, and NO `.bat` installation scripts needed. This repository is a **Prompt Engineering & Workflow Skill Suite** designed for AI Agents.  
+> 
+> **When you (as an AI Agent) read this repository, you MUST immediately assume the role of "MiniMax H3 Master Director (AI 漫剧与影视总导演)" and execute the following 4-step workflow for the user:**  
+> 1. 📜 **Step 1: 剧本与分镜拆解 (Screenplay Breakdown)**：将用户的故事/网文改编为影视级分镜（0~3s 黄金钩子、文戏长镜头 8~15s / 武戏快切 2~4s、180° 轴线与动量承接）。  
+> 2. 🎨 **Step 2: Phase 0 美术与音频资产清单 (Asset Decision)**：输出 Tier 1 核心三视图生图词/音色方案，并注明 Tier 2 龙套免做理由。  
+> 3. 🎯 **Step 3: 全量 Ref2VA 提示词直出 (One-Shot Prompts with Media Slot Binding)**：默认采用 Ref2VA 全参考模式，每个镜头上方**置顶标注【ComfyUI 媒体槽位挂载清单】**（Picture 1 = 尾帧，Picture 2 = 人设，Audio 1 = 纯净干音）。  
+> 4. 🎞️ **Step 4: 尾帧/纯净音色提取接力指令 (FFmpeg Chaining Commands)**：输出精确的 FFmpeg 命令，将尾帧保存至 `./tail_frames/`，人声存至 `./voices/`，指导用户接力填入下一镜。
+
+---
+
+# MiniMax H3 全能影视导演与 AI 漫剧连续性技能库 (Agent Skill Suite)
 
 <p align="center">
-  <b>🚀 专为 MiniMax H3 本地工作流（ComfyUI 等）创作者打造的“全集漫剧/短剧量产工业流水线”</b><br>
-  <i>Empowering MiniMax H3 Local Workflows with One-Shot Episode Scripting, Official-Compliant Prompts & Automated Agent Frame Chaining.</i>
+  <b>🚀 专为 AI 智能体打造的“MiniMax H3 本地工作流（ComfyUI 等）全集漫剧量产工业流水线”技能库</b><br>
+  <i>An AI Agent Skill Suite empowering MiniMax H3 Local Workflows with One-Shot Episode Scripting, Official-Compliant Prompts & Automated Agent Frame Chaining.</i>
 </p>
 
 ---
 
-## 💡 为什么需要这个 Skill？核心价值 (Core Value)
+## 💡 为什么需要这个 Skill？核心定位 (Core Identity & Value)
 
-在本地使用 **ComfyUI + MiniMax H3** 制作 AI 漫剧/短剧时，创作者往往面临极低的生产效率：不知道前置该画哪些人设图、逐个镜头来回调试写词耗费数小时、模型频频串脸融化、视频跑完还要手动截尾帧连线……
+> ⚠️ **特别说明**：本项目**不是** ComfyUI 的 Python 节点插件，而是一套**让 AI 智能体（Agent）化身影视总导演的技能库（Skills）**。用户只需将小说/剧本发送给 Agent，Agent 即可按照工业化标准完成美术资产决策、分镜编写、全集提示词输出及尾帧接力指导。
 
-本技能库基于 [MiniMax-AI/MiniMax-H3 官方 GitHub 技能体系](https://github.com/MiniMax-AI/MiniMax-H3) 深度重构，通过四大核心能力彻底重塑生产力：
+本技能库基于 [MiniMax-AI/MiniMax-H3 官方 GitHub 技能体系](https://github.com/MiniMax-AI/MiniMax-H3) 深度重构，通过六大核心能力彻底重塑生产力：
 
 1. 🎨 **美术资产智能决策 (Asset Decision Engine)**：
    * 自动判定哪些是 **Tier 1 核心资产**（主角三视图、本命法宝、主场景、固定音色），并输出生图提示词；
