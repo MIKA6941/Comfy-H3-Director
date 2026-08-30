@@ -1,0 +1,21 @@
+# Video & Audio media files
+*.mp4
+*.wav
+*.mp3
+*.aac
+*.cube
+
+# Media & Frame Directories
+frames/
+tail_frames/
+voices/
+separated/
+
+# Scratch & System files
+transcription.txt
+*.log
+.DS_Store
+Thumbs.db
+.tempmediaStorage/
+.system_generated/
+__pycache__/
