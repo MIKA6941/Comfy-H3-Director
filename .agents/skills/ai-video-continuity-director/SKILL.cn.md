@@ -79,7 +79,7 @@ graph TD
 
 ### 2.1 文戏长镜头模式 (8s ~ 15s Long-Take Dialogue)
 * **适用场景**：宗门谈判、退婚长对白、密室谋划、棋局对峙、长句嘴炮。
-* **H3 语法规范**：无需切碎为多个小片段，直接利用 MiniMax H3 官方的**多镜头时间轴语法**在单条 8~15 秒任务中一气呵成：
+* **H3 语法规范**：无需切碎为多个小片段，直接利用 MiniMax H3 官方的**多镜头时间轴语法**在单条 8~15 秒任务中一气耗成：
   ```text
   detailed_description:
   The scene is in cinematic anime style with warm indoor lighting.
@@ -164,15 +164,18 @@ graph TD
 
 全能导演 Skill 严格遵循 MiniMax H3 官方解析器语法标准：
 
-### 6.1 模式选型与对齐指令规范
+### 6.1 模式选型与 AI 漫剧“Ref2VA 全参考默认优先”铁律
 
-| 模式 | 适用场景 | 官方首行对齐指令 (First-line Alignment Directive) |
-| :--- | :--- | :--- |
-| **T2VA** | 纯文生视频（无首尾图） | 无第一行对齐指令，直接从核心字段起幅 |
-| **I2VA** | 以单张首帧向前推演 | `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` |
-| **FL2VA** | 严格首尾帧路径插值 | `How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.` |
-| **L2VA** | 逆向推演收敛至尾帧 | `How the reference pictures align with the target video — <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video.` |
-| **Ref2VA** | 多图/角色人设/复合参考 | 采用标准的**六段式结构 (Six-Section Format)** |
+> 🚨 **AI 漫剧/短剧默认铁律**：制作 AI 漫剧与连续剧集时，**强制默认采用 Ref2VA 全参考模式**！  
+> 只有 Ref2VA 能在同一时间轴内同时挂载【首帧起幅 Picture 1 + 角色三视图 Picture 2 + 道具定妆 Picture 3 + 纯净干音 Audio 1】，实现真正的全模态角色与音色锁死。
+
+| 模式 | 适用场景 | 官方首行对齐指令 (First-line Alignment Directive) | 漫剧推荐度 |
+| :--- | :--- | :--- | :--- |
+| **Ref2VA** | **AI 漫剧/短剧/多参考连续剧** | 采用标准的**六段式结构 (Six-Section Format)**，配合置顶媒体挂载清单 | ⭐⭐⭐⭐⭐ **(默认第一优先)** |
+| **FL2VA** | 严格首尾关键帧动作插值 | `How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.` | ⭐⭐⭐ (定点动作特效) |
+| **I2VA** | 纯风景/无音频单图推演 | `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` | ⭐⭐ (仅限空镜头) |
+| **L2VA** | 逆向收敛至尾帧 | `How the reference pictures align with the target video — <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video.` | ⭐ (特殊逆向运镜) |
+| **T2VA** | 纯文生视频（无任何图） | 无第一行对齐指令，直接从核心字段起幅 | ⭐ (概念草图) |
 
 ### 6.2 Ref2VA 六段式标准语法顺序 (Strict Order)
 
@@ -261,29 +264,74 @@ $$\text{风格句} = [\text{摄影机/传感器}] + [\text{光学镜头/焦段}]
 ## 12. 标准化全量工程包交付模板与实战自检
 
 ### 12.1 一次性交付标准结构
-1. **Phase 0 资产筹备与裁剪清单**：
-   * **Tier 1 核心资产**：主角三视图生图词、核心场景图清单、音色方案 A/B/C 确认（纯净人声存放于 `./voices/`）；
-   * **Tier 2 龙套与非复用资产列表**：逐项列出并注明《资产免做理由》；
-2. **剧本/漫剧视听分镜总览表**（包含：景别、运镜、时长模式[文戏8~15s长镜头/武戏2~4s快切]、动作与神通异象、台词、动量与180°轴线继承说明）；
-3. **全量 MiniMax H3 结构化提示词包（1~N 镜完整 6 大区块）**（含 5D 风格注入、爽点异象词库、动量显式锚定、声画一体 `<d>` 标签、尾帧占位符 `<Picture 1>` 指向 `./tail_frames/`）；
-4. **自动化专用目录与资产提取命令清单**：
-   ```bash
-   # 1. 创建专用存放目录（防止文件散乱）
-   mkdir -p ./tail_frames ./voices
-   # 2. 提取无损尾帧至专用目录
-   ffmpeg -y -sseof -0.05 -i "1.mp4" -update 1 -q:v 1 "./tail_frames/1_last_frame.png"
-   # 3. 提取纯净音频至专用目录（供后续镜头音色引用）
-   ffmpeg -y -i "1.mp4" -vn -c:a aac "./voices/char1_voice.aac"
-   ```
+
+每当接收到任何漫剧小说或视频需求时，系统在交付全量工程包时，**每一个分镜提示词上方必须强制置顶【ComfyUI 媒体槽位挂载清单】**：
+
+#### 1. Phase 0 资产筹备与裁剪清单
+* **Tier 1 核心资产**：主角三视图生图词、核心场景图清单、音色方案 A/B/C 确认（纯净人声存放于 `./voices/`）；
+* **Tier 2 龙套与非复用资产列表**：逐项列出并注明《资产免做理由》；
+
+#### 2. 剧本/漫剧视听分镜总览表
+包含：景别、运镜、时长模式 [文戏8~15s长镜头 / 武戏2~4s快切]、动作与神通异象、台词、动量与180°轴线继承说明。
+
+#### 3. 全量 MiniMax H3 逐镜头 Ref2VA 提示词包（含置顶槽位映射）
+每个镜头按以下标准格式输出：
+
+```markdown
+### 🎬 【镜头 N】分镜提示词（Ref2VA 全参考模式）
+
+> **📦 本镜头 ComfyUI 节点输入挂载清单 (Media Slot Binding)**：
+> • **🖼️ `<Picture 1>`（首帧起幅）**：`./tail_frames/{N-1}_last_frame.png`（从镜头 N-1 提取的尾帧，镜 1 为指定首帧）
+> • **🖼️ `<Picture 2>`（人设锚定）**：`./assets/chuxuan_turnaround.png`（主角楚玄三视图卡）
+> • **🖼️ `<Picture 3>`（道具/场景）**：`./assets/sword_anchor.png`（本命飞剑定妆图）
+> • **🎙️ `<Audio 1>`（角色音色）**：`./voices/chuxuan_vocal.aac`（楚玄纯净干音）
+
+```text
+subject_definitions:
+<Picture 1> is the first frame of [Shot N] from ./tail_frames/{N-1}_last_frame.png.
+<Subject 1> is the young cultivator Chu Xuan from <Picture 2>.
+<Subject 2> is the ancient dark steel sword from <Picture 3>.
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1) from ./voices/chuxuan_vocal.aac.
+
+summary:
+[keyframe completion + reference generation] ...
+
+retention_analysis:
+<Picture 1> ([Shot N] first frame): fully_preserved ...
+<Subject 1> (appears in [Shot N]): fully_preserved ...
+<Subject 2> (appears in [Shot N]): fully_preserved ...
+<Audio 1> (voice for S1): fully_copy ...
+
+detailed_description:
+...
+
+overall_soundscape:
+...
+
+non_diegetic_music:
+N/A
+```
+```
+
+#### 4. 自动化专用目录与资产提取命令清单
+```bash
+# 1. 创建专用存放目录（防止文件散乱）
+mkdir -p ./tail_frames ./voices
+# 2. 提取无损尾帧至专用目录
+ffmpeg -y -sseof -0.05 -i "1.mp4" -update 1 -q:v 1 "./tail_frames/1_last_frame.png"
+# 3. 提取纯净音频至专用目录（供后续镜头音色引用）
+ffmpeg -y -i "1.mp4" -vn -c:a aac "./voices/char1_voice.aac"
+```
 
 ### 12.2 生产前终极自检清单 (Pre-flight Checklist)
+- [ ] **漫剧模式优先级**：是否默认采用 Ref2VA 全参考模式？
+- [ ] **媒体槽位挂载清单**：每个镜头上方是否已清晰标明 Picture 1~N 与 Audio 1~N 分别对应哪个具体文件？
 - [ ] **资产分级合规性**：是否已将龙套路人/一次性道具从 `subject_definitions` 中彻底剔除？是否已注明免做理由？
 - [ ] **Tier 1 资产完备度**：主角三视图卡与核心场景/道具定妆图是否已生成？
 - [ ] **音色策略确认**：固定角色是采用 TTS 预制（方案 A）、首镜回采（方案 B）还是纯后期剪辑（方案 C）？
 - [ ] **时长模式匹配**：文戏对白是否采用 8~15s 单提示词多镜头语法？武戏打斗是否采用 2~4s 快切 + 动作 50% 动量继承？
 - [ ] **动作一致性三锁**：180° 动作轴线（朝右攻 vs 朝左防）、肢体手势坐标（左手持物/右手掐诀）是否在跨镜头切景时 100% 保持一致？
 - [ ] **运镜单向性与防凝固**：单镜头是否已规避反向复合运镜？是否均声明了 `large amplitude` 与 `speed`？
-- [ ] **生成模式与对齐**：首帧对齐指令是否精准书写？FL2VA 是否已精确标注 `S.SS-second mark`？
 - [ ] **六大区块完整性**：Ref2VA 是否严格按 6 段顺序书写？保留度修饰符是否选用正确？
 - [ ] **声画与口型**：角色发声是否使用 `(Sx)` 与 `<d>[Language] ...</d>`？画外音是否声明 `lips remain completely closed`？
 - [ ] **音效与配乐**：`overall_soundscape` 是否囊括了所有动作重音？后期配乐是否已将 `non_diegetic_music` 设为 `N/A`？
